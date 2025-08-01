@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bí mật động trời!!!</title>
+  <style>
+    body {
+      background-color: black;
+      color: lime;
+      font-family: "Comic Sans MS", cursive;
+      text-align: center;
+      margin-top: 30%;
+    }
+    .hidden {
+      color: black;
+      user-select: none;
+    }
+    .reveal {
+      color: red;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚠ Bí mật động trời!!! ⚠</h1>
+  <p>👉 Chạm màn hình để xem sự thật...</p>
+  <p id="secret" class="hidden">👉 Không có gì đâu 🤣</p>
+
+  <script>
+    document.body.addEventListener('click', () => {
+      const secret = document.getElementById('secret');
+      secret.classList.remove('hidden');
+      secret.classList.add('reveal');
+
+      // Troll nhẹ: rung điện thoại (nếu được)
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+      }
+    });
+  </script>
+</body>
+</html>

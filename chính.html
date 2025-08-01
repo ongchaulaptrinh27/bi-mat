@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Nhập mật khẩu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      text-align: center;
+      padding-top: 100px;
+    }
+    #box {
+      background: white;
+      width: 320px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input {
+      padding: 10px;
+      width: 90%;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+    p {
+      color: red;
+      font-weight: bold;
+    }
+    #otpSection {
+      display: none;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div id="box">
+    <h2>Đăng nhập bảo mật</h2>
+
+    <!-- Bước 1: Nhập mật khẩu -->
+    <div id="passwordSection">
+      <input type="password" id="passwordInput" placeholder="Nhập mật khẩu">
+      <br>
+      <button id="submitBtn" onclick="checkPassword()">Xác nhận</button>
+    </div>
+
+    <!-- Bước 2: Nhập OTP -->
+    <div id="otpSection">
+      <input type="text" id="otpInput" placeholder="Nhập mã OTP">
+      <br>
+      <button id="verifyOtpBtn" onclick="checkOTP()">Xác nhận OTP</button>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+<script>
+  const correctPassword = "201127";
+  const correctOTP = "654321"; // (OTP mẫu – trong thực tế sẽ gửi email/sms)
+  let passwordAttempts = 0;
+  let otpAttempts = 0;
+  const maxPasswordAttempts = 5;
+  const maxOtpAttempts = 3;
+
+  function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    const message = document.getElementById("message");
+    const button = document.getElementById("submitBtn");
+
+    if (input === correctPassword) {
+      message.style.color = "green";
+      message.textContent = "✅ Mật khẩu đúng! Vui lòng nhập mã OTP.";
+      document.getElementById("passwordSection").style.display = "none";
+      document.getElementById("otpSection").style.display = "block";
+
+      // (Có thể thêm tính năng gửi OTP thật qua API Email/SMS ở đây)
+      alert("Mã OTP của bạn là: " + correctOTP); // ⚠️ Chỉ để demo
+    } else {
+      passwordAttempts++;
+      if (passwordAttempts >= maxPasswordAttempts) {
+        message.textContent = "❌ Sai quá 5 lần! Tài khoản bị khóa.";
+        button.disabled = true;
+      } else {
+        message.textContent = `❌ Sai mật khẩu! Còn ${maxPasswordAttempts - passwordAttempts} lần thử.`;
+      }
+    }
+  }
+
+  function checkOTP() {
+    const inputOTP = document.getElementById("otpInput").value;
+    const message = document.getElementById("message");
+    const otpBtn = document.getElementById("verifyOtpBtn");
+
+    if (inputOTP === correctOTP) {
+      message.style.color = "green";
+      message.textContent = "✅ OTP đúng! Đang chuyển hướng...";
+      setTimeout(() => {
+        window.location.href = "nháp.html";
+      }, 1000);
+    } else {
+      otpAttempts++;
+      if (otpAttempts >= maxOtpAttempts) {
+        message.textContent = "❌ Sai OTP quá 3 lần! Bị khóa.";
+        otpBtn.disabled = true;
+      } else {
+        message.textContent = `❌ Sai OTP! Còn ${maxOtpAttempts - otpAttempts} lần thử.`;
+      }
+    }
+  }
+</script>
+</body>
+</html>

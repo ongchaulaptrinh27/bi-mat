@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎥 Trang Video</title>
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+h1 { margin-bottom: 30px; }
+.folder {
+  background: rgba(255,255,255,0.08);
+  padding: 20px;
+  margin: 15px auto;
+  width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.folder:hover { transform: scale(1.05); }
+#secretBox {
+  display: none;
+  margin-top: 15px;
+}
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+  width: 80%;
+}
+button {
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #ff758c;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { background: #ff4d6d; }
+#msg { color:#ffaaaa; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>🎥 Bộ sưu tập video</h1>
+
+<!-- 📂 Folder 1 -->
+<div class="folder" onclick="window.location='folder1.html'">
+  📂 Thư mục 1 (Video thường)
+</div>
+
+<!-- 📂 Folder 2 -->
+<div class="folder" onclick="window.location='folder2.html'">
+  📂 Thư mục 2 (Video thường)
+</div>
+
+<!-- 🔒 Folder 3 -->
+<div class="folder" onclick="showSecretBox()">
+  🔒 Thư mục 3 (Bí mật)
+</div>
+
+<!-- Ô nhập mật khẩu để mở folder 3 -->
+<div id="secretBox">
+  <input type="password" id="secretPass" placeholder="Nhập mật khẩu...">
+  <button onclick="accessSecret()">Mở thư mục bí mật</button>
+  <p id="msg"></p>
+</div>
+
+<script>
+function showSecretBox() {
+  document.getElementById("secretBox").style.display = "block";
+}
+
+function accessSecret() {
+  const pass = document.getElementById("secretPass").value;
+
+  // 🔑 Đổi mật khẩu chính/phụ ở đây
+  const mainPass = "sang201127@";   // ✅ Mật khẩu chính -> mở secret.html
+  const subPass  = "201127";    // ✅ Mật khẩu phụ -> mở fake.html
+
+  if (pass === mainPass) {
+    window.location.href = "folder3.html";      // ✅ Mật khẩu chính
+  } else if (pass === subPass) {
+    window.location.href = "fake.html";        // ✅ Mật khẩu phụ
+  } else {
+    document.getElementById("msg").innerText = "❌ Mật khẩu sai! Vui lòng thử lại.";
+  }
+}
+</script>
+
+</body>
+</html>
